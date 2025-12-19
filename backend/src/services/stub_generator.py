@@ -30,8 +30,8 @@ class StubExerciseService(ExerciseService):
 
     def _generate_multiple_choice(self, sentence: IrregularSentence) -> GeneratedExercise:
         """Generate a multiple choice exercise"""
-        prompt = f"Rewrite using past tense: {sentence.generate_present_sentence()}"
-        correct_answer = sentence.generate_past_sentence()
+        prompt = f"Select the past tense: {sentence.generate_present_sentence()}"
+        correct_answer = sentence.past
 
         # Generate wrong options from other verbs
         wrong_options: list[str] = []

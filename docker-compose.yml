@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: applied-computing-backend
+    ports:
+      - "8000:80"
+    environment:
+      - DATABASE_URL=sqlite:////data/irregular_verbs.db
+      - USE_STUB_SERVICE=true
+      - CORS_ORIGINS=http://localhost:3000
+      # Uncomment and set these if using OpenAI
+      # - OPENAI_API_KEY=sk-xxxxx
+    volumes:
+      - backend-data:/data
+    networks:
+      - app-network
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: applied-computing-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  backend-data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge
